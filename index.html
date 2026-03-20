@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOAB — Buddies On A Budget | Lusaka's Finest Custom Cakes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   BOAB — BUDDIES ON A BUDGET
+   Final Production Website
+════════════════════════════════════════ */
+:root{
+  --rose:#e8a0a8;--deep:#c4687a;--blush:#f9e4e8;
+  --gold:#c9a96e;--gold2:#f0ddb8;--cream:#fdf7f0;
+  --warm:#fffaf6;--char:#1e1414;--dark:#120d0d;
+  --muted:#8a7a78;--border:#eeddd8;--txt:#2d2020;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--warm);color:var(--txt);overflow-x:hidden;}
+
+/* ── PROGRESS BAR ── */
+#prog{position:fixed;top:0;left:0;height:3px;z-index:9999;width:0%;
+  background:linear-gradient(90deg,var(--deep),var(--gold),var(--deep));
+  background-size:200%;animation:grad-move 3s linear infinite;}
+@keyframes grad-move{0%{background-position:0%}100%{background-position:200%}}
+
+/* ── PROMO BANNER ── */
+.promo{background:linear-gradient(90deg,var(--deep) 0%,#9e3d52 50%,var(--deep) 100%);
+  background-size:200%;animation:promo-shine 5s linear infinite;
+  color:#fff;text-align:center;padding:11px 50px;font-size:13px;font-weight:600;
+  letter-spacing:.3px;position:relative;z-index:1001;}
+@keyframes promo-shine{0%{background-position:0%}100%{background-position:200%}}
+.promo span{color:var(--gold2);font-weight:800;}
+.promo-x{position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  cursor:pointer;font-size:19px;opacity:.7;transition:opacity .2s;line-height:1;}
+.promo-x:hover{opacity:1;}
+
+/* ── NAVBAR ── */
+nav{position:sticky;top:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 5%;background:rgba(253,247,240,.97);
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;}
+nav.up{box-shadow:0 4px 30px rgba(196,104,122,.12);}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.logo-ring{width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--deep));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:12px;font-weight:800;
+  color:#fff;letter-spacing:1px;box-shadow:0 4px 14px rgba(196,104,122,.35);}
+.logo-txt{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;
+  color:var(--char);line-height:1.1;}
+.logo-sub{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+.nav-ul{display:flex;gap:26px;list-style:none;}
+.nav-ul a{text-decoration:none;color:var(--txt);font-size:13px;font-weight:500;
+  transition:color .3s;position:relative;padding-bottom:2px;}
+.nav-ul a::after{content:'';position:absolute;bottom:0;left:0;right:100%;
+  height:1.5px;background:var(--deep);transition:right .3s;}
+.nav-ul a:hover{color:var(--deep);}
+.nav-ul a:hover::after{right:0;}
+.nav-r{display:flex;align-items:center;gap:10px;}
+.dm-btn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);
+  background:none;cursor:pointer;font-size:15px;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;}
+.dm-btn:hover{border-color:var(--deep);}
+.nav-cta{background:var(--deep);color:#fff;padding:10px 22px;border-radius:30px;
+  text-decoration:none;font-size:13px;font-weight:600;
+  box-shadow:0 4px 14px rgba(196,104,122,.35);transition:all .3s;}
+.nav-cta:hover{background:var(--char);transform:translateY(-2px);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;}
+.ham span{display:block;width:23px;height:2px;background:var(--char);
+  border-radius:2px;transition:all .35s;}
+.ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.ham.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* ── MOBILE NAV ── */
+.mnav{display:none;position:fixed;inset:0;background:var(--warm);z-index:999;
+  flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  transform:translateX(105%);transition:transform .45s cubic-bezier(.77,0,.175,1);}
+.mnav.open{transform:translateX(0);}
+.mnav a{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;
+  color:var(--char);text-decoration:none;transition:color .25s;}
+.mnav a:hover{color:var(--deep);}
+.mnav-x{position:absolute;top:22px;right:24px;font-size:28px;cursor:pointer;color:var(--char);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;}
+.hero-l{padding:130px 5% 80px 7%;display:flex;flex-direction:column;
+  justify-content:center;background:var(--warm);position:relative;}
+.hero-l::after{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,160,168,.2),transparent 70%);}
+.hero-r{position:relative;overflow:hidden;height:100vh;}
+.hero-r img{width:100%;height:100%;object-fit:cover;
+  animation:kzoom 14s ease-in-out infinite alternate;}
+@keyframes kzoom{0%{transform:scale(1.04);}100%{transform:scale(1.12) translateY(-10px);}}
+.hero-r::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,var(--warm) 0%,rgba(253,247,240,.3) 35%,transparent 60%);}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.92);border:1px solid var(--border);
+  padding:8px 18px;border-radius:30px;margin-bottom:24px;width:fit-content;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--deep);font-weight:700;box-shadow:0 4px 18px rgba(196,104,122,.1);}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--deep);
+  animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.7);}}
+h1.big{font-family:'Playfair Display',serif;
+  font-size:clamp(42px,5.5vw,74px);line-height:1.06;
+  font-weight:800;color:var(--char);margin-bottom:18px;}
+h1.big em{color:var(--deep);font-style:italic;}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:20px;
+  color:var(--muted);margin-bottom:36px;line-height:1.65;font-style:italic;max-width:460px;}
+.btns{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:46px;}
+.bp{background:var(--deep);color:#fff;padding:15px 32px;border-radius:50px;
+  text-decoration:none;font-size:14px;font-weight:600;
+  box-shadow:0 8px 26px rgba(196,104,122,.4);transition:all .3s;
+  display:inline-flex;align-items:center;gap:7px;}
+.bp:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(196,104,122,.5);}
+.bs{background:transparent;color:var(--txt);padding:15px 32px;border-radius:50px;
+  text-decoration:none;font-size:14px;font-weight:600;
+  border:2px solid var(--border);transition:all .3s;
+  display:inline-flex;align-items:center;gap:7px;}
+.bs:hover{border-color:var(--deep);color:var(--deep);transform:translateY(-3px);}
+.hstats{display:flex;gap:32px;padding-top:34px;border-top:1px solid var(--border);}
+.sn{font-family:'Playfair Display',serif;font-size:34px;font-weight:800;
+  color:var(--deep);display:block;line-height:1;}
+.sl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;}
+
+/* ── COUNTDOWN ── */
+.cdown{background:var(--char);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  gap:24px;padding:15px 5%;flex-wrap:wrap;}
+.cdown-txt{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.7;}
+.ctimer{display:flex;gap:10px;}
+.cblock{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  padding:8px 14px;border-radius:10px;text-align:center;min-width:54px;}
+.cnum{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;
+  color:var(--rose);display:block;line-height:1;}
+.clbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:.45;margin-top:2px;}
+
+/* ── MARQUEE ── */
+.mq{background:var(--deep);padding:12px 0;overflow:hidden;white-space:nowrap;}
+.mq-track{display:inline-block;animation:mq-roll 32s linear infinite;
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:#fff;}
+@keyframes mq-roll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.mq-track span{margin:0 26px;opacity:.82;}
+.mq-track .gem{color:var(--gold2);opacity:1;}
+
+/* ── SECTION COMMONS ── */
+section{padding:96px 7%;}
+.lbl{display:inline-block;font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--deep);font-weight:700;margin-bottom:9px;}
+.h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.8vw,50px);
+  font-weight:800;color:var(--char);margin-bottom:13px;line-height:1.15;}
+.h2 em{color:var(--deep);font-style:italic;}
+.sub{font-size:15px;color:var(--muted);line-height:1.75;max-width:500px;}
+
+/* ── WHY ── */
+.why-bg{background:var(--cream);}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px;}
+.wc{background:#fff;padding:34px 24px;border-radius:22px;
+  border:1px solid var(--border);transition:all .4s;position:relative;overflow:hidden;cursor:default;}
+.wc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--rose),var(--gold));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.wc:hover{transform:translateY(-10px);box-shadow:0 22px 55px rgba(196,104,122,.14);}
+.wc:hover::before{transform:scaleX(1);}
+.wc-ico{font-size:42px;margin-bottom:16px;display:block;}
+.wc h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:9px;}
+.wc p{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* ── COUNTER BAND ── */
+.band{background:linear-gradient(135deg,var(--deep) 0%,#9e3d52 100%);
+  color:#fff;padding:72px 7%;text-align:center;}
+.band-grid{display:flex;justify-content:center;gap:72px;flex-wrap:wrap;margin-top:34px;}
+.bci{text-align:center;}
+.bcn{font-family:'Playfair Display',serif;font-size:62px;font-weight:800;
+  display:block;line-height:1;}
+.bcl{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-top:7px;}
+
+/* ── PRODUCTS ── */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));
+  gap:26px;margin-top:52px;}
+.pc{background:#fff;border-radius:26px;overflow:hidden;
+  border:1px solid var(--border);
+  transition:all .4s cubic-bezier(.175,.885,.32,1.275);}
+.pc:hover{transform:translateY(-12px);box-shadow:0 28px 65px rgba(196,104,122,.2);}
+.pi{height:248px;overflow:hidden;position:relative;}
+.pi img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+.pc:hover .pi img{transform:scale(1.1);}
+.pbadge{position:absolute;top:14px;left:14px;padding:5px 14px;
+  border-radius:20px;font-size:11px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;}
+.b-rose{background:var(--deep);color:#fff;}
+.b-gold{background:var(--gold);color:#fff;}
+.pb{padding:24px;}
+.pb h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:7px;}
+.pb p{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:17px;}
+.pf{display:flex;justify-content:space-between;align-items:center;}
+.pp{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--deep);}
+.pp small{font-size:12px;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400;}
+.addbtn{background:var(--blush);color:var(--deep);padding:10px 20px;
+  border-radius:25px;border:none;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .3s;}
+.addbtn:hover{background:var(--deep);color:#fff;}
+.addbtn.ok{background:var(--gold);color:#fff;}
+
+/* ── ORDER DRAWER ── */
+.dov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.42);
+  z-index:800;backdrop-filter:blur(4px);}
+.dov.on{display:block;}
+.drawer{position:fixed;right:-420px;top:0;bottom:0;width:400px;
+  background:#fff;z-index:801;
+  box-shadow:-18px 0 55px rgba(0,0,0,.14);
+  transition:right .42s cubic-bezier(.77,0,.175,1);
+  overflow-y:auto;padding:30px;}
+.drawer.on{right:0;}
+.drh{display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--border);}
+.drh h3{font-family:'Playfair Display',serif;font-size:22px;}
+.drx{cursor:pointer;font-size:22px;color:var(--muted);transition:color .2s;}
+.drx:hover{color:var(--char);}
+.dri{display:flex;justify-content:space-between;align-items:center;
+  padding:13px 0;border-bottom:1px solid var(--border);}
+.dri-n{font-weight:600;font-size:15px;}
+.dri-p{color:var(--deep);font-family:'Playfair Display',serif;font-size:17px;font-weight:700;}
+.dr-empty{text-align:center;padding:38px 0;color:var(--muted);font-style:italic;font-size:15px;}
+.dr-wa{width:100%;background:#25D366;color:#fff;border:none;
+  padding:15px;border-radius:50px;font-size:15px;font-weight:700;
+  cursor:pointer;margin-top:22px;transition:all .3s;
+  box-shadow:0 8px 24px rgba(37,211,102,.34);}
+.dr-wa:hover{background:#1fba58;transform:translateY(-2px);}
+.cbadge{position:fixed;bottom:108px;right:32px;background:var(--deep);
+  color:#fff;width:26px;height:26px;border-radius:50%;
+  font-size:12px;font-weight:800;display:none;
+  align-items:center;justify-content:center;z-index:799;}
+.cbadge.on{display:flex;}
+
+/* ── CAROUSEL ── */
+.car-sec{background:var(--char);padding:80px 0;overflow:hidden;}
+.car-hd{padding:0 7%;margin-bottom:38px;
+  display:flex;justify-content:space-between;align-items:flex-end;}
+.car-hd .h2{color:#fff;}
+.car-hd .lbl{color:var(--rose);}
+.car-nav{display:flex;gap:10px;}
+.cn{width:46px;height:46px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.2);background:transparent;
+  color:#fff;font-size:20px;cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;}
+.cn:hover{background:var(--deep);border-color:var(--deep);}
+.car-wrap{overflow:hidden;}
+.car-track{display:flex;gap:22px;padding:0 7%;
+  transition:transform .65s cubic-bezier(.77,0,.175,1);}
+.cslide{min-width:310px;height:390px;border-radius:20px;
+  overflow:hidden;position:relative;flex-shrink:0;}
+.cslide img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.cslide:hover img{transform:scale(1.06);}
+.cslide-lbl{position:absolute;bottom:0;left:0;right:0;padding:22px 18px;
+  background:linear-gradient(to top,rgba(0,0,0,.8),transparent);
+  color:#fff;font-family:'Playfair Display',serif;font-size:17px;font-weight:700;}
+.cdots{display:flex;gap:8px;justify-content:center;margin-top:26px;}
+.cdot{width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,.22);cursor:pointer;transition:all .3s;}
+.cdot.on{background:var(--rose);width:26px;border-radius:10px;}
+
+/* ── GALLERY ── */
+.gal-sec{background:#fff;}
+.gmosaic{display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:275px 275px;
+  gap:14px;margin-top:48px;}
+.gi{border-radius:18px;overflow:hidden;cursor:pointer;position:relative;}
+.gi:first-child{grid-row:1/3;}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .55s;}
+.gi:hover img{transform:scale(1.08);}
+.gov{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(196,104,122,.85),transparent 55%);
+  opacity:0;transition:opacity .4s;
+  display:flex;align-items:flex-end;padding:18px;}
+.gov span{color:#fff;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;}
+.gi:hover .gov{opacity:1;}
+.gal-cta{text-align:center;margin-top:36px;
+  font-family:'Cormorant Garamond',serif;font-size:19px;
+  color:var(--muted);font-style:italic;}
+.gal-cta a{color:var(--deep);font-weight:700;text-decoration:none;}
+.gal-cta a:hover{text-decoration:underline;}
+
+/* ── POLL ── */
+.poll-sec{background:var(--blush);}
+.poll-card{background:#fff;border-radius:24px;padding:38px;
+  max-width:580px;margin:46px auto 0;
+  box-shadow:0 8px 38px rgba(196,104,122,.11);}
+.poll-card h3{font-family:'Playfair Display',serif;font-size:25px;
+  text-align:center;margin-bottom:26px;}
+.popt{margin-bottom:14px;cursor:pointer;padding:4px;}
+.popt:hover .pbar{filter:brightness(1.08);}
+.plbl{display:flex;justify-content:space-between;
+  font-size:14px;font-weight:600;margin-bottom:7px;}
+.pbg{background:var(--blush);border-radius:10px;height:11px;overflow:hidden;}
+.pbar{height:100%;border-radius:10px;
+  background:linear-gradient(90deg,var(--rose),var(--deep));
+  transition:width 1.1s cubic-bezier(.4,0,.2,1);}
+
+/* ── CUSTOMISER ── */
+.cust-sec{background:var(--cream);}
+.cust-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:52px;}
+.opts{display:flex;flex-direction:column;gap:26px;}
+.ogrp label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  font-weight:700;color:var(--char);margin-bottom:11px;}
+.pills{display:flex;gap:9px;flex-wrap:wrap;}
+.pill{padding:10px 21px;border-radius:30px;border:2px solid var(--border);
+  font-size:13px;font-weight:600;cursor:pointer;transition:all .25s;background:#fff;}
+.pill:hover{border-color:var(--rose);}
+.pill.on{background:var(--deep);color:#fff;border-color:var(--deep);}
+.cprev{background:#fff;border-radius:26px;padding:38px;text-align:center;
+  border:1px solid var(--border);
+  box-shadow:0 12px 48px rgba(196,104,122,.11);
+  min-height:370px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;}
+.cake-stack{display:flex;flex-direction:column;align-items:center;gap:0;}
+.ct{border-radius:8px;transition:all .5s;margin-top:-4px;border:3px solid #fff;
+  box-shadow:0 4px 18px rgba(0,0,0,.09);}
+.ck-lbl{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--char);}
+.ck-sub{font-size:13px;color:var(--muted);}
+.cust-wa{background:var(--deep);color:#fff;padding:13px 30px;border-radius:50px;
+  border:none;font-size:14px;font-weight:700;cursor:pointer;
+  transition:all .3s;box-shadow:0 6px 18px rgba(196,104,122,.34);}
+.cust-wa:hover{background:var(--char);}
+
+/* ── BOOKING ── */
+.book-sec{background:#fff;}
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:48px;}
+.cal{background:var(--cream);border-radius:22px;padding:28px;border:1px solid var(--border);}
+.cal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.cal-top h3{font-family:'Playfair Display',serif;font-size:19px;}
+.cal-navs{display:flex;gap:7px;}
+.cnb{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);
+  background:#fff;cursor:pointer;font-size:14px;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;}
+.cnb:hover{background:var(--deep);color:#fff;border-color:var(--deep);}
+.cal-dh{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:5px;}
+.cal-dh span{font-size:10px;color:var(--muted);font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;padding:5px 0;}
+.cal-bd{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cd{aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;font-size:13px;cursor:pointer;transition:all .2s;font-weight:500;}
+.cd:hover:not(.ce){background:var(--blush);color:var(--deep);}
+.cd.today{background:var(--deep);color:#fff;font-weight:700;}
+.cd.booked{color:var(--rose);font-weight:700;}
+.cd.sel{background:var(--char);color:#fff;}
+.ce{pointer-events:none;opacity:0;}
+.cal-leg{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap;}
+.leg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+.ld{width:10px;height:10px;border-radius:50%;}
+.bk-form{display:flex;flex-direction:column;gap:17px;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.fg{display:flex;flex-direction:column;gap:7px;}
+.fg label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  font-weight:700;color:var(--char);}
+.fg input,.fg select,.fg textarea{
+  padding:12px 15px;border:1.5px solid var(--border);border-radius:11px;
+  font-size:14px;font-family:'DM Sans',sans-serif;
+  background:#fff;color:var(--txt);outline:none;transition:border-color .3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--deep);}
+.fg textarea{resize:vertical;min-height:92px;}
+.fsub{background:var(--deep);color:#fff;border:none;padding:15px;
+  border-radius:50px;font-size:14px;font-weight:700;cursor:pointer;
+  transition:all .3s;box-shadow:0 8px 26px rgba(196,104,122,.34);}
+.fsub:hover{background:var(--char);transform:translateY(-2px);}
+
+/* ── STEPS ── */
+.steps-sec{background:var(--cream);}
+.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  margin-top:58px;position:relative;}
+.steps-row::before{content:'';position:absolute;top:42px;left:20%;right:20%;
+  height:2px;background:linear-gradient(90deg,transparent,var(--rose),var(--gold),var(--rose),transparent);}
+.sbox{text-align:center;padding:0 26px;}
+.snum{width:84px;height:84px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--deep));
+  color:#fff;font-family:'Playfair Display',serif;font-size:30px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;box-shadow:0 10px 28px rgba(196,104,122,.38);
+  position:relative;z-index:1;}
+.sbox h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:9px;}
+.sbox p{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* ── REVIEWS ── */
+.rev-sec{background:#fff;}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;}
+.rc{background:var(--cream);padding:32px;border-radius:22px;
+  border:1px solid var(--border);transition:all .3s;position:relative;overflow:hidden;}
+.rc::before{content:'"';position:absolute;top:-14px;right:16px;
+  font-family:'Playfair Display',serif;font-size:115px;
+  color:var(--rose);opacity:.12;line-height:1;}
+.rc:hover{transform:translateY(-7px);box-shadow:0 18px 48px rgba(196,104,122,.11);}
+.stars{color:var(--gold);font-size:17px;letter-spacing:2px;margin-bottom:13px;}
+.rq{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;
+  line-height:1.7;color:var(--char);margin-bottom:20px;}
+.rauth{display:flex;align-items:center;gap:11px;}
+.rav{width:44px;height:44px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--border);}
+.rn{font-weight:700;font-size:14px;}
+.rl{font-size:12px;color:var(--muted);}
+
+/* ── ZAMBIA SECTION ── */
+.zambia-sec{background:var(--char);color:#fff;padding:96px 7%;}
+.zambia-sec .lbl{color:var(--rose);}
+.zambia-sec .h2{color:#fff;}
+.zambia-sec .sub{color:rgba(255,255,255,.5);}
+.zam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px;}
+.zcard{border-radius:20px;overflow:hidden;position:relative;height:280px;cursor:pointer;}
+.zcard img{width:100%;height:100%;object-fit:cover;transition:transform .55s;}
+.zcard:hover img{transform:scale(1.09);}
+.zov{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(30,20,20,.88) 0%,rgba(0,0,0,.1) 60%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:22px;}
+.zov h4{font-family:'Playfair Display',serif;font-size:19px;color:#fff;margin-bottom:5px;}
+.zov p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.5;}
+
+/* ── ENTITIES ── */
+.ent-sec{background:var(--dark);color:#fff;}
+.ent-sec .lbl{color:var(--rose);}
+.ent-sec .h2{color:#fff;}
+.ent-sec .sub{color:rgba(255,255,255,.45);}
+.ent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;}
+.ec{padding:42px 28px;border-radius:22px;
+  border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.04);transition:all .4s;text-align:center;}
+.ec:hover{background:rgba(232,160,168,.11);
+  border-color:rgba(232,160,168,.28);transform:translateY(-7px);}
+.ei{font-size:50px;margin-bottom:16px;display:block;}
+.ec h3{font-family:'Playfair Display',serif;font-size:23px;color:#fff;margin-bottom:9px;}
+.ec p{font-size:14px;color:rgba(255,255,255,.47);line-height:1.65;}
+
+/* ── CONTACT ── */
+.con-sec{background:var(--cream);}
+.con-grid{display:grid;grid-template-columns:1fr 1fr;gap:66px;align-items:start;}
+.ci{display:flex;flex-direction:column;gap:20px;margin-top:26px;}
+.cit{display:flex;gap:15px;align-items:flex-start;}
+.cico{width:48px;height:48px;border-radius:13px;background:var(--blush);
+  display:flex;align-items:center;justify-content:center;
+  font-size:21px;flex-shrink:0;}
+.cit h4{font-weight:700;margin-bottom:3px;}
+.cit p,.cit a{font-size:14px;color:var(--muted);text-decoration:none;line-height:1.6;}
+.cit a{color:var(--deep);font-weight:600;}
+.csocs{display:flex;gap:11px;margin-top:6px;}
+.csoc{padding:10px 20px;border-radius:28px;text-decoration:none;
+  font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;transition:all .3s;}
+.csoc.wa{background:#25D366;color:#fff;}
+.csoc.tt{background:var(--char);color:#fff;}
+.csoc:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.14);}
+.cform{background:#fff;padding:40px;border-radius:26px;
+  border:1px solid var(--border);box-shadow:0 8px 38px rgba(196,104,122,.09);}
+.cform h3{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:24px;}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:#fff;padding:68px 7% 34px;}
+.ft{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.3fr;gap:46px;margin-bottom:52px;}
+.fb h3{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:13px;}
+.fb p{font-size:14px;color:rgba(255,255,255,.42);line-height:1.75;max-width:240px;}
+.fbicons{display:flex;gap:12px;margin-top:20px;}
+.fbi{width:38px;height:38px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;cursor:pointer;transition:all .3s;text-decoration:none;}
+.fbi:hover{border-color:var(--rose);background:rgba(232,160,168,.1);}
+.fc h4{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--rose);margin-bottom:18px;font-weight:700;}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.fc ul a{color:rgba(255,255,255,.42);text-decoration:none;font-size:14px;transition:color .2s;}
+.fc ul a:hover{color:var(--rose);}
+.fnl input{width:100%;padding:11px 15px;
+  border:1.5px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.05);border-radius:11px;
+  color:#fff;font-size:14px;font-family:'DM Sans',sans-serif;
+  outline:none;margin-bottom:9px;}
+.fnl input::placeholder{color:rgba(255,255,255,.28);}
+.fnl input:focus{border-color:var(--rose);}
+.fnl button{width:100%;background:var(--deep);color:#fff;border:none;
+  padding:11px;border-radius:11px;font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .3s;}
+.fnl button:hover{background:var(--rose);}
+.fbot{display:flex;justify-content:space-between;align-items:center;
+  padding-top:28px;border-top:1px solid rgba(255,255,255,.07);
+  font-size:13px;color:rgba(255,255,255,.28);flex-wrap:wrap;gap:11px;}
+.ftags{display:flex;gap:9px;}
+.ftag{padding:4px 13px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.07);
+  font-size:11px;letter-spacing:1px;color:rgba(255,255,255,.36);}
+
+/* ── FLOATING WA ── */
+.waf{position:fixed;bottom:30px;right:30px;z-index:900;
+  width:60px;height:60px;border-radius:50%;background:#25D366;
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:26px;text-decoration:none;
+  box-shadow:0 8px 28px rgba(37,211,102,.48);
+  animation:wap 3s ease-in-out infinite;transition:transform .3s;}
+@keyframes wap{0%,100%{box-shadow:0 8px 28px rgba(37,211,102,.48);}
+  50%{box-shadow:0 8px 46px rgba(37,211,102,.78),0 0 0 13px rgba(37,211,102,.07);}}
+.waf:hover{transform:scale(1.1);}
+.watip{position:fixed;bottom:40px;right:102px;z-index:899;
+  background:#fff;color:var(--txt);padding:10px 15px;border-radius:12px;
+  font-size:13px;font-weight:700;
+  box-shadow:0 4px 18px rgba(0,0,0,.1);white-space:nowrap;
+  animation:watip 5s ease-in-out infinite;}
+@keyframes watip{0%,20%{opacity:1;}65%,85%{opacity:0;}100%{opacity:1;}}
+.watip::after{content:'';position:absolute;right:-7px;top:50%;transform:translateY(-50%);
+  border:7px solid transparent;border-right:none;border-left-color:#fff;}
+
+/* ── LIGHTBOX ── */
+.lb{display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,.93);align-items:center;justify-content:center;}
+.lb.on{display:flex;}
+.lb img{max-width:88vw;max-height:84vh;border-radius:14px;
+  object-fit:contain;box-shadow:0 28px 75px rgba(0,0,0,.5);}
+.lbx{position:absolute;top:20px;right:24px;color:#fff;font-size:29px;
+  cursor:pointer;width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.1);display:flex;align-items:center;
+  justify-content:center;transition:background .2s;}
+.lbx:hover{background:rgba(255,255,255,.2);}
+
+/* ── CONFETTI ── */
+.cfc{position:fixed;inset:0;pointer-events:none;z-index:3000;}
+.cf{position:absolute;opacity:0;animation:cfall 3s ease-in forwards;}
+@keyframes cfall{0%{opacity:1;transform:translateY(-20px) rotate(0deg);}
+  100%{opacity:0;transform:translateY(100vh) rotate(720deg);}}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:105px;left:50%;
+  transform:translateX(-50%) translateY(38px);
+  background:var(--char);color:#fff;padding:15px 26px;
+  border-radius:50px;font-size:14px;font-weight:600;
+  z-index:2500;opacity:0;transition:all .5s;white-space:nowrap;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── SPARKLE ── */
+.sp{position:fixed;pointer-events:none;z-index:9990;
+  border-radius:50%;opacity:0;animation:sfade .6s ease forwards;}
+@keyframes sfade{0%{opacity:.9;transform:scale(1);}
+  100%{opacity:0;transform:scale(0) translateY(-14px);}}
+
+/* ── DARK MODE ── */
+body.dm{background:#120d0d;color:#f0e0e0;}
+body.dm nav{background:rgba(18,13,13,.97);border-color:rgba(255,255,255,.06);}
+body.dm .wc,body.dm .pc,body.dm .rc,body.dm .cform,
+body.dm .cal,body.dm .cprev{background:#1e1414;border-color:rgba(255,255,255,.06);}
+body.dm .pill{background:#1e1414;border-color:rgba(255,255,255,.1);color:#f0e0e0;}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .72s ease,transform .72s ease;}
+.rv.on{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;}.hero-r{display:none;}
+  .hero-l{padding-top:115px;text-align:center;}
+  .btns{justify-content:center;}.hstats{justify-content:center;}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .cust-grid,.bk-grid,.con-grid{grid-template-columns:1fr;}
+  .ft{grid-template-columns:1fr 1fr;}
+  .ent-grid,.rev-grid,.zam-grid{grid-template-columns:1fr;}
+  .steps-row::before{display:none;}.steps-row{grid-template-columns:1fr;}
+  nav .nav-ul,.nav-r .dm-btn,.nav-r .nav-cta{display:none;}
+  .ham{display:flex;}.mnav{display:flex;}
+  .gmosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .gi:first-child{grid-row:auto;grid-column:auto;}
+  .drawer{width:100%;right:-100%;}
+  .band-grid{gap:38px;}
+}
+@media(max-width:600px){
+  .why-grid{grid-template-columns:1fr;}
+  .pgrid{grid-template-columns:1fr;}
+  .gmosaic{grid-template-columns:1fr;}
+  section{padding:68px 5%;}
+  .fr{grid-template-columns:1fr;}
+  .zam-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- PROMO BANNER -->
+<div class="promo" id="promo">
+  🎉 <span>10% OFF</span> your first order! Send code <span>BUDDY10</span> on WhatsApp to claim your discount
+  <span class="promo-x" onclick="this.parentElement.style.display='none'">✕</span>
+</div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a class="logo" href="#home">
+    <div class="logo-ring">BOAB</div>
+    <div>
+      <div class="logo-txt">Buddies On A Budget</div>
+      <div class="logo-sub">Beauty · Apparel · Food</div>
+    </div>
+  </a>
+  <ul class="nav-ul">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#customise">Customise</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="dm-btn" onclick="toggleDM()" title="Dark mode">🌙</button>
+    <a class="nav-cta" href="https://wa.me/260979738866" target="_blank">💬 Order Now</a>
+    <div class="ham" id="ham" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mnav" id="mnav">
+  <span class="mnav-x" onclick="toggleNav()">✕</span>
+  <a href="#home" onclick="toggleNav()">Home</a>
+  <a href="#menu" onclick="toggleNav()">Menu</a>
+  <a href="#gallery" onclick="toggleNav()">Gallery</a>
+  <a href="#customise" onclick="toggleNav()">Customise</a>
+  <a href="#booking" onclick="toggleNav()">Book a Date</a>
+  <a href="#contact" onclick="toggleNav()">Contact</a>
+  <a href="https://wa.me/260979738866" style="color:var(--deep)" target="_blank">💬 Order Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-l">
+    <div class="hero-badge"><span class="badge-dot"></span>Now Taking Orders — Lusaka, Zambia</div>
+    <h1 class="big">Baked with <em>Love,</em><br>Made to <em>Impress</em></h1>
+    <p class="hero-sub">Custom cakes &amp; treats handcrafted for every celebration — delivered fresh across Lusaka.</p>
+    <div class="btns">
+      <a class="bp" href="#menu">🎂 See Our Menu</a>
+      <a class="bs" href="#booking">📅 Book a Date</a>
+    </div>
+    <div class="hstats">
+      <div><span class="sn" data-count="5100">0</span><span class="sl">TikTok Followers</span></div>
+      <div><span class="sn" data-count="42800">0</span><span class="sl">Total Likes</span></div>
+      <div><span class="sn">100%</span><span class="sl">Handcrafted</span></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <!-- Reliable Unsplash photo: elegant pink cake on stand -->
+    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=900&q=85&fit=crop" 
+         alt="Beautiful custom cake" loading="eager"
+         onerror="this.src='https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=900&q=85&fit=crop'">
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<div class="cdown">
+  <p class="cdown-txt">🚀 Order by Friday for weekend delivery!</p>
+  <div class="ctimer">
+    <div class="cblock"><span class="cnum" id="ch">00</span><div class="clbl">Hours</div></div>
+    <div class="cblock"><span class="cnum" id="cm">00</span><div class="clbl">Mins</div></div>
+    <div class="cblock"><span class="cnum" id="cs">00</span><div class="clbl">Secs</div></div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-track">
+    <span>Custom Birthday Cakes</span><span class="gem">✦</span>
+    <span>Cupcake Boxes</span><span class="gem">✦</span>
+    <span>Wedding Cakes</span><span class="gem">✦</span>
+    <span>Valentine Specials</span><span class="gem">✦</span>
+    <span>Same Day Orders</span><span class="gem">✦</span>
+    <span>Lusaka Delivery</span><span class="gem">✦</span>
+    <span>BOAB Beauty</span><span class="gem">✦</span>
+    <span>Zambian Celebrations</span><span class="gem">✦</span>
+    <span>Custom Birthday Cakes</span><span class="gem">✦</span>
+    <span>Cupcake Boxes</span><span class="gem">✦</span>
+    <span>Wedding Cakes</span><span class="gem">✦</span>
+    <span>Valentine Specials</span><span class="gem">✦</span>
+    <span>Same Day Orders</span><span class="gem">✦</span>
+    <span>Lusaka Delivery</span><span class="gem">✦</span>
+    <span>BOAB Beauty</span><span class="gem">✦</span>
+    <span>Zambian Celebrations</span><span class="gem">✦</span>
+  </div>
+</div>
+
+<!-- WHY BOAB -->
+<section class="why-bg" id="why">
+  <div style="text-align:center" class="rv">
+    <span class="lbl">Why Choose BOAB</span>
+    <h2 class="h2">Not Just Cakes — <em>Experiences</em></h2>
+  </div>
+  <div class="why-grid">
+    <div class="wc rv"><span class="wc-ico">🌸</span><h3>Fresh Ingredients</h3><p>Every cake baked fresh to order using quality ingredients — never frozen, never rushed, always delicious.</p></div>
+    <div class="wc rv"><span class="wc-ico">✏️</span><h3>Fully Customisable</h3><p>Your vision, your design. From colours to flavours to toppers — we build your dream cake exactly.</p></div>
+    <div class="wc rv"><span class="wc-ico">🚚</span><h3>Lusaka Delivery</h3><p>We deliver straight to your door across Lusaka. Your celebration, stress-free and on time every time.</p></div>
+    <div class="wc rv"><span class="wc-ico">💛</span><h3>Made with Heart</h3><p>Every single order is personal. We pour love into every tier, swirl and decoration — it shows in every bite.</p></div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<section class="band rv">
+  <span class="lbl" style="color:rgba(255,255,255,.6)">By the Numbers</span>
+  <h2 class="h2" style="color:#fff;margin-top:6px">Lusaka Trusts <em style="color:var(--gold2)">BOAB</em></h2>
+  <div class="band-grid">
+    <div class="bci"><span class="bcn" data-target="127">0</span><div class="bcl">Cakes This Month</div></div>
+    <div class="bci"><span class="bcn" data-target="340">0</span><div class="bcl">Happy Customers</div></div>
+    <div class="bci"><span class="bcn" data-target="98">0</span><div class="bcl">Five-Star Reviews</div></div>
+    <div class="bci"><span class="bcn" data-target="3">0</span><div class="bcl">Business Arms</div></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="rv">
+    <span class="lbl">Our Menu</span>
+    <h2 class="h2">Handcrafted <em>Delights</em></h2>
+    <p class="sub">Every item baked to order. Add items below and send your full order via WhatsApp in one message.</p>
+  </div>
+  <div class="pgrid">
+
+    <div class="pc rv">
+      <div class="pi">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=82&fit=crop"
+             alt="Custom Birthday Cake"
+             onerror="this.src='https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=82&fit=crop'">
+        <span class="pbadge b-rose">Best Seller</span>
+      </div>
+      <div class="pb">
+        <h3>Custom Birthday Cake</h3>
+        <p>Two-tier elegance with your choice of flavour, colour and personalised topper. Perfect for any age or milestone.</p>
+        <div class="pf">
+          <div class="pp">From K350 <small>/ cake</small></div>
+          <button class="addbtn" onclick="addItem('Custom Birthday Cake','From K350',this)">+ Add to Order</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pc rv">
+      <div class="pi">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=82&fit=crop"
+             alt="Cupcake Box"
+             onerror="this.src='https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=82&fit=crop'">
+        <span class="pbadge b-gold">Fan Favourite</span>
+      </div>
+      <div class="pb">
+        <h3>Cupcake Box (6 pcs)</h3>
+        <p>Beautifully decorated cupcakes in a gift box. Perfect for Valentine's Day, birthdays or baby showers.</p>
+        <div class="pf">
+          <div class="pp">From K180 <small>/ box</small></div>
+          <button class="addbtn" onclick="addItem('Cupcake Box (6pcs)','From K180',this)">+ Add to Order</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pc rv">
+      <div class="pi">
+        <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&q=82&fit=crop"
+             alt="Wedding Cake"
+             onerror="this.src='https://images.unsplash.com/photo-1519971052nek?w=600&q=82&fit=crop'">
+        <span class="pbadge b-rose">Premium</span>
+      </div>
+      <div class="pb">
+        <h3>Wedding / Occasion Cake</h3>
+        <p>Elegant multi-tier designs for weddings, graduations and bridal showers. Your milestone deserves the best.</p>
+        <div class="pf">
+          <div class="pp">From K600 <small>/ cake</small></div>
+          <button class="addbtn" onclick="addItem('Wedding / Occasion Cake','From K600',this)">+ Add to Order</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pc rv">
+      <div class="pi">
+        <img src="https://images.unsplash.com/photo-1488477181228-c2b8e2698cf9?w=600&q=82&fit=crop"
+             alt="Dessert Treat Box"
+             onerror="this.src='https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=82&fit=crop'">
+        <span class="pbadge b-gold">New</span>
+      </div>
+      <div class="pb">
+        <h3>Dessert Treat Box</h3>
+        <p>A curated box of cake slices and sweet treats — the perfect indulgent gift or personal treat-yourself moment.</p>
+        <div class="pf">
+          <div class="pp">From K120 <small>/ box</small></div>
+          <button class="addbtn" onclick="addItem('Dessert Treat Box','From K120',this)">+ Add to Order</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ORDER DRAWER -->
+<div class="dov" id="dov" onclick="closeDr()"></div>
+<div class="drawer" id="drawer">
+  <div class="drh">
+    <h3>🛒 Your Order</h3>
+    <span class="drx" onclick="closeDr()">✕</span>
+  </div>
+  <div id="dr-items"><p class="dr-empty">No items yet — browse the menu above!</p></div>
+  <button class="dr-wa" onclick="sendOrderWA()">💬 Send Order via WhatsApp</button>
+</div>
+<div class="cbadge" id="cbadge">0</div>
+
+<!-- CAROUSEL -->
+<section class="car-sec">
+  <div class="car-hd rv">
+    <div>
+      <span class="lbl">Showcase</span>
+      <h2 class="h2">Our <em style="color:var(--rose)">Signature</em> Creations</h2>
+    </div>
+    <div class="car-nav">
+      <button class="cn" onclick="moveCar(-1)">&#8249;</button>
+      <button class="cn" onclick="moveCar(1)">&#8250;</button>
+    </div>
+  </div>
+  <div class="car-wrap">
+    <div class="car-track" id="car-track">
+      <div class="cslide">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80&fit=crop" alt="Birthday Cake"
+             onerror="this.src='https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=500&q=80&fit=crop'">
+        <div class="cslide-lbl">Pink Birthday Cake</div>
+      </div>
+      <div class="cslide">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&q=80&fit=crop" alt="Cupcakes"
+             onerror="this.src='https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500&q=80&fit=crop'">
+        <div class="cslide-lbl">Valentine Cupcake Box</div>
+      </div>
+      <div class="cslide">
+        <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=500&q=80&fit=crop" alt="Wedding Cake"
+             onerror="this.src='https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=500&q=80&fit=crop'">
+        <div class="cslide-lbl">Elegant Wedding Cake</div>
+      </div>
+      <div class="cslide">
+        <img src="https://images.unsplash.com/photo-1488477181228-c2b8e2698cf9?w=500&q=80&fit=crop" alt="Dessert Box"
+             onerror="this.src='https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&q=80&fit=crop'">
+        <div class="cslide-lbl">Luxury Dessert Box</div>
+      </div>
+      <div class="cslide">
+        <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=500&q=80&fit=crop" alt="Custom Cake"
+             onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80&fit=crop'">
+        <div class="cslide-lbl">Custom Celebration Cake</div>
+      </div>
+      <div class="cslide">
+        <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&q=80&fit=crop" alt="Layer Cake"
+             onerror="this.src='https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=500&q=80&fit=crop'">
+        <div class="cslide-lbl">Layered Cream Cake</div>
+      </div>
+    </div>
+  </div>
+  <div class="cdots" id="cdots">
+    <div class="cdot on" onclick="goSlide(0)"></div>
+    <div class="cdot" onclick="goSlide(1)"></div>
+    <div class="cdot" onclick="goSlide(2)"></div>
+    <div class="cdot" onclick="goSlide(3)"></div>
+    <div class="cdot" onclick="goSlide(4)"></div>
+    <div class="cdot" onclick="goSlide(5)"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gal-sec" id="gallery">
+  <div class="rv">
+    <span class="lbl">Portfolio</span>
+    <h2 class="h2">Sweet <em>Creations</em></h2>
+    <p class="sub">Every cake tells a story. Click any photo to view it full screen.</p>
+  </div>
+  <div class="gmosaic">
+    <div class="gi rv" onclick="openLB('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&q=82&fit=crop" alt="Birthday Cake"
+           onerror="this.src='https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=700&q=82&fit=crop'">
+      <div class="gov"><span>Custom Birthday Cake</span></div>
+    </div>
+    <div class="gi rv" onclick="openLB('https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&q=82&fit=crop" alt="Cupcakes"
+           onerror="this.src='https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500&q=82&fit=crop'">
+      <div class="gov"><span>Valentine Cupcakes</span></div>
+    </div>
+    <div class="gi rv" onclick="openLB('https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=500&q=82&fit=crop" alt="Wedding Cake"
+           onerror="this.src='https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=500&q=82&fit=crop'">
+      <div class="gov"><span>Wedding Cake</span></div>
+    </div>
+    <div class="gi rv" onclick="openLB('https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=500&q=82&fit=crop" alt="Celebration Cake"
+           onerror="this.src='https://images.unsplash.com/photo-1488477181228-c2b8e2698cf9?w=500&q=82&fit=crop'">
+      <div class="gov"><span>Celebration Cake</span></div>
+    </div>
+    <div class="gi rv" onclick="openLB('https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&q=82&fit=crop" alt="Layer Cake"
+           onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=82&fit=crop'">
+      <div class="gov"><span>Layered Cream Cake</span></div>
+    </div>
+  </div>
+  <p class="gal-cta">See more on TikTok → <a href="https://www.tiktok.com/@b_o_a_b_1" target="_blank">@b_o_a_b_1</a></p>
+</section>
+
+<!-- FLAVOUR POLL -->
+<section class="poll-sec">
+  <div style="text-align:center" class="rv">
+    <span class="lbl">Community Vote</span>
+    <h2 class="h2">What's Your <em>Favourite</em> Flavour?</h2>
+    <p class="sub" style="margin:0 auto;text-align:center">Vote below — your favourite might become our next special!</p>
+  </div>
+  <div class="poll-card rv">
+    <h3>Cast Your Vote 🗳️</h3>
+    <div class="popt" onclick="vote(0)">
+      <div class="plbl"><span>🍦 Vanilla Dream</span><span id="pv0">28%</span></div>
+      <div class="pbg"><div class="pbar" id="pb0" style="width:28%"></div></div>
+    </div>
+    <div class="popt" onclick="vote(1)">
+      <div class="plbl"><span>🍫 Chocolate Bliss</span><span id="pv1">35%</span></div>
+      <div class="pbg"><div class="pbar" id="pb1" style="width:35%"></div></div>
+    </div>
+    <div class="popt" onclick="vote(2)">
+      <div class="plbl"><span>🍓 Red Velvet</span><span id="pv2">22%</span></div>
+      <div class="pbg"><div class="pbar" id="pb2" style="width:22%"></div></div>
+    </div>
+    <div class="popt" onclick="vote(3)">
+      <div class="plbl"><span>🥭 Mango Tropical</span><span id="pv3">15%</span></div>
+      <div class="pbg"><div class="pbar" id="pb3" style="width:15%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ZAMBIAN SPECIAL SECTION -->
+<section class="zambia-sec" id="zambia">
+  <div class="rv">
+    <span class="lbl">Made in Zambia, With Love</span>
+    <h2 class="h2">Proudly <em style="color:var(--rose)">Zambian</em> Flavours</h2>
+    <p class="sub">We celebrate Zambian culture in everything we bake — from vibrant chitenge-inspired cake designs to tropical local flavours that taste like home.</p>
+  </div>
+  <div class="zam-grid">
+    <div class="zcard rv" onclick="openLB('https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=82&fit=crop"
+           alt="Zambian Celebration Cake"
+           onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=82&fit=crop'">
+      <div class="zov">
+        <h4>🎉 Zambian Celebration Cake</h4>
+        <p>Bold colours, rich flavours — made for our vibrant Zambian celebrations</p>
+      </div>
+    </div>
+    <div class="zcard rv" onclick="openLB('https://images.unsplash.com/photo-1488477181228-c2b8e2698cf9?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1488477181228-c2b8e2698cf9?w=600&q=82&fit=crop"
+           alt="Tropical Mango Cake"
+           onerror="this.src='https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=600&q=82&fit=crop'">
+      <div class="zov">
+        <h4>🥭 Tropical Mango Cake</h4>
+        <p>Fresh Zambian mango flavour in every slice — a true taste of home</p>
+      </div>
+    </div>
+    <div class="zcard rv" onclick="openLB('https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=1200&q=90')">
+      <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=82&fit=crop"
+           alt="Chitenge Inspired Cupcakes"
+           onerror="this.src='https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=82&fit=crop'">
+      <div class="zov">
+        <h4>🦋 Chitenge-Inspired Cupcakes</h4>
+        <p>Vibrant African print patterns brought to life in cake form</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMISER -->
+<section class="cust-sec" id="customise">
+  <div class="rv">
+    <span class="lbl">Build Your Cake</span>
+    <h2 class="h2">Design Your <em>Dream Cake</em></h2>
+    <p class="sub">Pick your preferences and see a live preview, then send it straight to us on WhatsApp!</p>
+  </div>
+  <div class="cust-grid">
+    <div class="opts rv">
+      <div class="ogrp">
+        <label>Number of Tiers</label>
+        <div class="pills" id="tier-p">
+          <span class="pill on" onclick="setPill('tier-p',this,'1 Tier')">1 Tier</span>
+          <span class="pill" onclick="setPill('tier-p',this,'2 Tiers')">2 Tiers</span>
+          <span class="pill" onclick="setPill('tier-p',this,'3 Tiers')">3 Tiers</span>
+        </div>
+      </div>
+      <div class="ogrp">
+        <label>Cake Flavour</label>
+        <div class="pills" id="flav-p">
+          <span class="pill on" onclick="setPill('flav-p',this,'Vanilla')">Vanilla</span>
+          <span class="pill" onclick="setPill('flav-p',this,'Chocolate')">Chocolate</span>
+          <span class="pill" onclick="setPill('flav-p',this,'Red Velvet')">Red Velvet</span>
+          <span class="pill" onclick="setPill('flav-p',this,'Mango')">Mango</span>
+        </div>
+      </div>
+      <div class="ogrp">
+        <label>Colour Theme</label>
+        <div class="pills" id="col-p">
+          <span class="pill on" onclick="setPill('col-p',this,'Pink')">🌸 Pink</span>
+          <span class="pill" onclick="setPill('col-p',this,'White')">🤍 White</span>
+          <span class="pill" onclick="setPill('col-p',this,'Gold')">✨ Gold</span>
+          <span class="pill" onclick="setPill('col-p',this,'Chocolate')">🍫 Brown</span>
+        </div>
+      </div>
+      <button class="cust-wa" onclick="sendCustom()">💬 Send This Design on WhatsApp</button>
+    </div>
+    <div class="cprev rv">
+      <div class="cake-stack" id="cstack">
+        <div id="ct3" style="display:none;width:110px;height:55px;background:#e8a0a8;" class="ct"></div>
+        <div id="ct2" style="display:none;width:160px;height:65px;background:#e8a0a8;" class="ct"></div>
+        <div id="ct1" style="width:210px;height:78px;background:#e8a0a8;" class="ct"></div>
+      </div>
+      <div class="ck-lbl" id="ck-lbl">1-Tier Vanilla Cake</div>
+      <div class="ck-sub" id="ck-sub">🌸 Pink Theme — Handcrafted with Love</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING + CALENDAR -->
+<section class="book-sec" id="booking">
+  <div class="rv">
+    <span class="lbl">Reservations</span>
+    <h2 class="h2">Book Your <em>Order Date</em></h2>
+    <p class="sub">Pick your event date, fill in your details and we'll confirm within hours.</p>
+  </div>
+  <div class="bk-grid">
+    <div class="cal rv">
+      <div class="cal-top">
+        <h3 id="cal-title">March 2026</h3>
+        <div class="cal-navs">
+          <button class="cnb" onclick="chMonth(-1)">‹</button>
+          <button class="cnb" onclick="chMonth(1)">›</button>
+        </div>
+      </div>
+      <div class="cal-dh">
+        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+      </div>
+      <div class="cal-bd" id="cal-bd"></div>
+      <div class="cal-leg">
+        <div class="leg"><div class="ld" style="background:var(--deep)"></div>Today</div>
+        <div class="leg"><div class="ld" style="background:var(--rose)"></div>Booked</div>
+        <div class="leg"><div class="ld" style="background:var(--char)"></div>Selected</div>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="bk-form">
+        <div class="fr">
+          <div class="fg"><label>Your Name</label><input type="text" id="bkn" placeholder="e.g. Chanda Mwale"></div>
+          <div class="fg"><label>WhatsApp Number</label><input type="tel" id="bkp" placeholder="097 XXX XXXX"></div>
+        </div>
+        <div class="fg"><label>Occasion Type</label>
+          <select id="bkt">
+            <option value="">Select your occasion...</option>
+            <option>Birthday Cake</option><option>Wedding Cake</option>
+            <option>Cupcake Box</option><option>Valentine Special</option>
+            <option>Graduation Cake</option><option>Baby Shower</option><option>Other / Custom</option>
+          </select>
+        </div>
+        <div class="fr">
+          <div class="fg"><label>Event Date</label><input type="date" id="bkd"></div>
+          <div class="fg"><label>Cake Size</label>
+            <select id="bks"><option>1 Tier</option><option>2 Tiers</option><option>3+ Tiers</option><option>Cupcakes / Slices</option></select>
+          </div>
+        </div>
+        <div class="fg"><label>Design & Special Requests</label>
+          <textarea id="bkx" placeholder="Describe your dream cake — colours, flavour, topper message, number of guests..."></textarea>
+        </div>
+        <button class="fsub" onclick="submitBK()">📩 Send Booking via WhatsApp</button>
+        <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:7px;">Redirects to WhatsApp — we respond within hours! ⭐</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="steps-sec">
+  <div style="text-align:center" class="rv">
+    <span class="lbl">Simple Process</span>
+    <h2 class="h2">How to <em>Order</em></h2>
+  </div>
+  <div class="steps-row">
+    <div class="sbox rv"><div class="snum">1</div><h3>Browse & Choose</h3><p>Explore our menu and cake customiser. Pick your occasion, size and design ideas you love.</p></div>
+    <div class="sbox rv"><div class="snum">2</div><h3>WhatsApp Us</h3><p>Tap the green button and send us your date, design and budget. We'll give you a quote fast.</p></div>
+    <div class="sbox rv"><div class="snum">3</div><h3>Baked & Delivered</h3><p>We handcraft your order with love and deliver it fresh to your door across Lusaka. Done!</p></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="rev-sec">
+  <div style="text-align:center" class="rv">
+    <span class="lbl">Customer Love</span>
+    <h2 class="h2">What Our <em>Buddies</em> Say</h2>
+  </div>
+  <div class="rev-grid">
+    <div class="rc rv">
+      <div class="stars">★★★★★</div>
+      <p class="rq">"The birthday cake was absolutely stunning! Everyone couldn't stop talking about how beautiful and delicious it was. BOAB truly outdid themselves!"</p>
+      <div class="rauth">
+        <img class="rav"
+             src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&q=80&fit=crop&crop=face"
+             alt="Chanda"
+             onerror="this.style.background='var(--rose)';this.style.display='flex';">
+        <div><div class="rn">Chanda M.</div><div class="rl">Lusaka, Zambia</div></div>
+      </div>
+    </div>
+    <div class="rc rv">
+      <div class="stars">★★★★★</div>
+      <p class="rq">"Ordered the Valentine cupcake box and it was perfect! Gorgeous packaging and they tasted even better than they looked. I will not order from anywhere else!"</p>
+      <div class="rauth">
+        <img class="rav"
+             src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=100&q=80&fit=crop&crop=face"
+             alt="Thandiwe"
+             onerror="this.style.background='var(--gold)';this.style.display='flex';">
+        <div><div class="rn">Thandiwe N.</div><div class="rl">Lusaka, Zambia</div></div>
+      </div>
+    </div>
+    <div class="rc rv">
+      <div class="stars">★★★★★</div>
+      <p class="rq">"I gave them a photo and they replicated it exactly — down to the colours and topper. Quality is unreal for the price. Best cake business in all of Lusaka!"</p>
+      <div class="rauth">
+        <img class="rav"
+             src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&fit=crop&crop=face"
+             alt="Mwansa"
+             onerror="this.style.background='var(--deep)';this.style.display='flex';">
+        <div><div class="rn">Mwansa K.</div><div class="rl">Lusaka, Zambia</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTITIES -->
+<section class="ent-sec">
+  <div style="text-align:center" class="rv">
+    <span class="lbl">The BOAB Family</span>
+    <h2 class="h2">Three <em style="color:var(--rose)">Worlds,</em> One Brand</h2>
+    <p class="sub" style="color:rgba(255,255,255,.45);margin:0 auto;text-align:center">Not just cakes — BOAB covers your beauty, style and sweetest celebrations.</p>
+  </div>
+  <div class="ent-grid">
+    <div class="ec rv"><span class="ei">💄</span><h3>BOAB Beauty</h3><p>Hypoallergenic piercings, ear & body work and beauty services for every skin type — sensitive skin welcome.</p></div>
+    <div class="ec rv"><span class="ei">👗</span><h3>BOAB Apparel</h3><p>Stylish, affordable fashion for the modern Zambian woman — looking great on every budget.</p></div>
+    <div class="ec rv"><span class="ei">🎂</span><h3>BOAB Food</h3><p>Custom cakes, cupcakes and sweet treats handcrafted for every occasion — made with love in Lusaka.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="con-sec" id="contact">
+  <div class="con-grid">
+    <div class="rv">
+      <span class="lbl">Get in Touch</span>
+      <h2 class="h2">Let's Create<br>Something <em>Beautiful</em></h2>
+      <p class="sub">Ready to order? We're always happy to help our Buddies. Reach us on WhatsApp anytime!</p>
+      <div class="ci">
+        <div class="cit"><div class="cico">📱</div><div><h4>WhatsApp / Call</h4><p><a href="https://wa.me/260979738866">+260 979 738 866</a></p></div></div>
+        <div class="cit"><div class="cico">🎵</div><div><h4>TikTok</h4><p><a href="https://tiktok.com/@b_o_a_b_1" target="_blank">@b_o_a_b_1</a></p></div></div>
+        <div class="cit"><div class="cico">📍</div><div><h4>Location</h4><p>Lusaka, Zambia — delivery across the city</p></div></div>
+        <div class="csocs">
+          <a href="https://wa.me/260979738866" class="csoc wa" target="_blank">💬 WhatsApp</a>
+          <a href="https://tiktok.com/@b_o_a_b_1" class="csoc tt" target="_blank">🎵 TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="cform rv">
+      <h3>Send a Quick Message</h3>
+      <div style="display:flex;flex-direction:column;gap:15px;">
+        <div class="fg"><label>Your Name</label><input type="text" id="ctn" placeholder="Your full name"></div>
+        <div class="fg"><label>WhatsApp Number</label><input type="tel" id="ctp" placeholder="097 XXX XXXX"></div>
+        <div class="fg"><label>Message</label><textarea id="ctm" style="min-height:115px;" placeholder="Tell us what you need..."></textarea></div>
+        <button class="fsub" onclick="sendContact()">Send via WhatsApp 💬</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="fb">
+      <h3>⭐ BOAB</h3>
+      <p>Not 'baddies' — but BUDDIES. A Lusaka-based brand built on beauty, style and sweet celebrations.</p>
+      <div class="fbicons">
+        <a href="https://wa.me/260979738866" class="fbi" target="_blank">💬</a>
+        <a href="https://tiktok.com/@b_o_a_b_1" class="fbi" target="_blank">🎵</a>
+      </div>
+    </div>
+    <div class="fc">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#menu">Birthday Cakes</a></li>
+        <li><a href="#menu">Cupcake Boxes</a></li>
+        <li><a href="#menu">Wedding Cakes</a></li>
+        <li><a href="#menu">Treat Boxes</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#customise">Customiser</a></li>
+        <li><a href="#booking">Book a Date</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fc fnl">
+      <h4>Stay Updated</h4>
+      <input type="email" id="nle" placeholder="Your email address">
+      <button onclick="subNL()">Subscribe ✨</button>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2026 Buddies On A Budget — All Rights Reserved</span>
+    <div class="ftags">
+      <span class="ftag">Beauty</span><span class="ftag">Apparel</span><span class="ftag">Food</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/260979738866" class="waf" target="_blank">💬</a>
+<div class="watip">Order on WhatsApp!</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="closeLB()">
+  <span class="lbx" onclick="closeLB()">✕</span>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<!-- CONFETTI + TOAST -->
+<div class="cfc" id="cfc"></div>
+<div class="toast" id="toast">🎉 Booking sent! We'll confirm on WhatsApp shortly.</div>
+
+<script>
+// ─ PROGRESS BAR ─
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement.scrollTop,
+        h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.width=(s/h*100)+'%';
+  document.getElementById('nav').classList.toggle('up',s>50);
+});
+
+// ─ DARK MODE ─
+function toggleDM(){document.body.classList.toggle('dm');}
+
+// ─ MOBILE NAV ─
+function toggleNav(){
+  document.getElementById('mnav').classList.toggle('open');
+  document.getElementById('ham').classList.toggle('open');
+}
+
+// ─ SCROLL REVEAL ─
+const ro=new IntersectionObserver((es)=>{
+  es.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('on'),i*85);
+      ro.unobserve(e.target);
+    }
+  });
+},{threshold:.08});
+document.querySelectorAll('.rv').forEach(r=>ro.observe(r));
+
+// ─ COUNT UP ─
+function countUp(el,target,dur=2000){
+  let v=0,step=target/75;
+  const t=setInterval(()=>{
+    v+=step;
+    if(v>=target){clearInterval(t);el.textContent=target.toLocaleString();}
+    else el.textContent=Math.floor(v).toLocaleString();
+  },dur/75);
+}
+const co=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count));
+      e.target.querySelectorAll('.bcn[data-target]').forEach(el=>countUp(el,+el.dataset.target));
+      co.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.hstats,.band').forEach(s=>co.observe(s));
+
+// ─ COUNTDOWN ─
+function tick(){
+  const now=new Date(),day=now.getDay(),
+        df=day<=5?5-day:6;
+  const fri=new Date(now);fri.setDate(now.getDate()+df);fri.setHours(17,0,0,0);
+  let d=fri-now;if(d<0)d+=7*864e5;
+  const h=Math.floor(d/36e5),m=Math.floor((d%36e5)/6e4),s=Math.floor((d%6e4)/1e3);
+  document.getElementById('ch').textContent=String(h).padStart(2,'0');
+  document.getElementById('cm').textContent=String(m).padStart(2,'0');
+  document.getElementById('cs').textContent=String(s).padStart(2,'0');
+}
+setInterval(tick,1000);tick();
+
+// ─ CAROUSEL ─
+let cp=0;const cs=6;
+let carTimer=setInterval(()=>moveCar(cp>=cs-3?-(cs-3):1),4000);
+function moveCar(d){
+  cp=Math.max(0,Math.min(cs-3,cp+d));
+  updateCar();
+}
+function goSlide(i){cp=Math.min(cs-3,i);updateCar();}
+function updateCar(){
+  const slides=document.querySelectorAll('.cslide');
+  if(!slides.length)return;
+  const w=slides[0].offsetWidth+22;
+  document.getElementById('car-track').style.transform=`translateX(-${cp*w}px)`;
+  document.querySelectorAll('.cdot').forEach((d,i)=>d.classList.toggle('on',i===cp));
+}
+
+// ─ CALENDAR ─
+let calDt=new Date(2026,2,1),selDay=null;
+const bk={2:{5:1,12:1,19:1,26:1}};
+function buildCal(){
+  const y=calDt.getFullYear(),mo=calDt.getMonth();
+  const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('cal-title').textContent=MO[mo]+' '+y;
+  const bd=document.getElementById('cal-bd');bd.innerHTML='';
+  const fd=new Date(y,mo,1).getDay(),dim=new Date(y,mo+1,0).getDate();
+  const today=new Date(),bm=bk[mo]||{};
+  for(let i=0;i<fd;i++){const d=document.createElement('div');d.className='cd ce';bd.appendChild(d);}
+  for(let d=1;d<=dim;d++){
+    const div=document.createElement('div');div.className='cd';div.textContent=d;
+    const isT=d===today.getDate()&&mo===today.getMonth()&&y===today.getFullYear();
+    if(isT)div.classList.add('today');
+    else if(bm[d])div.classList.add('booked');
+    if(d===selDay)div.classList.add('sel');
+    div.onclick=()=>{
+      selDay=d;
+      const ds=y+'-'+String(mo+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+      document.getElementById('bkd').value=ds;
+      buildCal();
+    };
+    bd.appendChild(div);
+  }
+}
+function chMonth(d){calDt.setMonth(calDt.getMonth()+d);buildCal();}
+buildCal();
+
+// ─ ORDER DRAWER ─
+let items=[];
+function addItem(name,price,btn){
+  items.push({name,price});
+  btn.textContent='✓ Added';btn.classList.add('ok');
+  setTimeout(()=>{btn.textContent='+ Add to Order';btn.classList.remove('ok');},2000);
+  renderDr();
+  document.getElementById('cbadge').classList.add('on');
+  document.getElementById('cbadge').textContent=items.length;
+  openDr();
+}
+function renderDr(){
+  const el=document.getElementById('dr-items');
+  if(!items.length){el.innerHTML='<p class="dr-empty">No items yet — browse the menu above!</p>';return;}
+  el.innerHTML=items.map((it,i)=>
+    `<div class="dri">
+      <div><div class="dri-n">${it.name}</div></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="dri-p">${it.price}</div>
+        <span onclick="removeItem(${i})" style="cursor:pointer;color:var(--muted);font-size:18px;line-height:1;">✕</span>
+      </div>
+    </div>`
+  ).join('');
+}
+function removeItem(i){
+  items.splice(i,1);renderDr();
+  document.getElementById('cbadge').textContent=items.length;
+  if(!items.length)document.getElementById('cbadge').classList.remove('on');
+}
+function openDr(){
+  document.getElementById('drawer').classList.add('on');
+  document.getElementById('dov').classList.add('on');
+}
+function closeDr(){
+  document.getElementById('drawer').classList.remove('on');
+  document.getElementById('dov').classList.remove('on');
+}
+function sendOrderWA(){
+  if(!items.length)return;
+  const list=items.map(it=>`• ${it.name} — ${it.price}`).join('\n');
+  const msg=`Hi BOAB! 🎂 I'd like to place an order:\n\n${list}\n\nPlease confirm availability and pricing! ⭐`;
+  window.open('https://wa.me/260979738866?text='+encodeURIComponent(msg),'_blank');
+}
+
+// ─ POLL ─
+let pv=[28,35,22,15],pt=100,voted=false;
+function vote(i){
+  if(voted)return;voted=true;
+  pv[i]+=5;pt+=5;
+  pv.forEach((v,ix)=>{
+    const pc=Math.round(v/pt*100);
+    document.getElementById('pv'+ix).textContent=pc+'%';
+    document.getElementById('pb'+ix).style.width=pc+'%';
+  });
+}
+
+// ─ CUSTOMISER ─
+let cTier='1 Tier',cFlav='Vanilla',cCol='Pink';
+const CM={'Pink':'#e8a0a8','White':'#f5f0ea','Gold':'#c9a96e','Chocolate':'#7b4a2d'};
+function setPill(gid,el,val){
+  document.querySelectorAll('#'+gid+' .pill').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  if(gid==='tier-p')cTier=val;
+  else if(gid==='flav-p')cFlav=val;
+  else cCol=val;
+  updatePreview();
+}
+function updatePreview(){
+  const c=CM[cCol]||'#e8a0a8';
+  ['ct1','ct2','ct3'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.background=c;});
+  const t2=document.getElementById('ct2'),t3=document.getElementById('ct3');
+  if(t2)t2.style.display=cTier==='1 Tier'?'none':'block';
+  if(t3)t3.style.display=cTier==='3 Tiers'?'block':'none';
+  const CE={'Pink':'🌸','White':'🤍','Gold':'✨','Chocolate':'🍫'};
+  document.getElementById('ck-lbl').textContent=cTier+' '+cFlav+' Cake';
+  document.getElementById('ck-sub').textContent=(CE[cCol]||'')+' '+cCol+' Theme — Handcrafted with Love';
+}
+function sendCustom(){
+  const msg=`Hi BOAB! 🎂 I've designed my dream cake:\n\n🎂 Tiers: ${cTier}\n🍰 Flavour: ${cFlav}\n🎨 Colour: ${cCol}\n\nPlease send me a quote! ⭐`;
+  window.open('https://wa.me/260979738866?text='+encodeURIComponent(msg),'_blank');
+}
+
+// ─ BOOKING ─
+function submitBK(){
+  const n=document.getElementById('bkn').value||'Customer',
+        p=document.getElementById('bkp').value||'N/A',
+        t=document.getElementById('bkt').value||'Custom order',
+        d=document.getElementById('bkd').value||'TBD',
+        s=document.getElementById('bks').value,
+        x=document.getElementById('bkx').value||'No special notes';
+  const msg=`Hi BOAB! 🎂 Booking Request:\n\n👤 Name: ${n}\n📱 Phone: ${p}\n🎉 Occasion: ${t}\n📅 Date: ${d}\n🎂 Size: ${s}\n📝 Details: ${x}\n\nPlease confirm! ⭐`;
+  window.open('https://wa.me/260979738866?text='+encodeURIComponent(msg),'_blank');
+  fireConfetti();showToast();
+}
+
+// ─ CONTACT ─
+function sendContact(){
+  const n=document.getElementById('ctn').value||'Customer',
+        p=document.getElementById('ctp').value||'',
+        m=document.getElementById('ctm').value||'';
+  const msg=`Hi BOAB! 👋\n\nName: ${n}\nPhone: ${p}\nMessage: ${m}`;
+  window.open('https://wa.me/260979738866?text='+encodeURIComponent(msg),'_blank');
+}
+
+// ─ NEWSLETTER ─
+function subNL(){
+  const e=document.getElementById('nle').value;
+  if(e)showToast('✉️ Thank you for subscribing!');
+}
+
+// ─ LIGHTBOX ─
+function openLB(src){
+  document.getElementById('lb-img').src=src;
+  document.getElementById('lb').classList.add('on');
+}
+function closeLB(){document.getElementById('lb').classList.remove('on');}
+
+// ─ CONFETTI ─
+function fireConfetti(){
+  const c=document.getElementById('cfc');c.innerHTML='';
+  const cols=['#e8a0a8','#c4687a','#c9a96e','#f9dfe4','#ffffff','#ffd700'];
+  for(let i=0;i<90;i++){
+    const p=document.createElement('div');p.className='cf';
+    p.style.cssText=`left:${Math.random()*100}vw;top:-12px;background:${cols[Math.floor(Math.random()*cols.length)]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-delay:${Math.random()*.9}s;animation-duration:${2.2+Math.random()*2}s;`;
+    c.appendChild(p);
+  }
+  setTimeout(()=>c.innerHTML='',5000);
+}
+
+// ─ TOAST ─
+function showToast(msg='🎉 Booking sent! We\'ll confirm on WhatsApp shortly.'){
+  const t=document.getElementById('toast');t.textContent=msg;
+  t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4000);
+}
+
+// ─ CURSOR SPARKLE (desktop only) ─
+if(window.matchMedia('(pointer:fine)').matches){
+  document.addEventListener('mousemove',e=>{
+    if(Math.random()>.82){
+      const s=document.createElement('div');s.className='sp';
+      const sz=4+Math.random()*6;
+      const cols=['#e8a0a8','#c9a96e','#f9dfe4','#c4687a'];
+      s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;width:${sz}px;height:${sz}px;background:${cols[Math.floor(Math.random()*cols.length)]};`;
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),620);
+    }
+  });
+}
+</script>
+</body>
+</html>
